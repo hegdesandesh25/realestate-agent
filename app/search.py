@@ -2,6 +2,36 @@ import requests
 from app.config import OLLAMA, EMBED_MODEL
 from app.db import get_connection
 
+RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+_reranker = None
+
+def get_reranker():
+    global _reranker
+    if _reranker is None:
+        from sentence_transformers import CrossEncoder
+        _reranker = CrossEncoder(RERANK_MODEL)
+    return _reranker
+
+def rerank_search(question, k=5, pool=20):
+    candidates = hybrid_search(question, k=pool)                       # [(source, content), ...] x 20
+    scores = get_reranker().predict([(question, content) for _, content in candidates])
+    # scores[i] is the relevance of candidates[i]: higher = more relevant
+
+    # YOU WRITE (2 lines):
+    #   1. pair each candidate with its score, sort the pairs by score, highest first
+    #   2. return just the candidates (not the scores) of the top k
+    pairs = list(zip(candidates, scores))
+# [(("P011.pdf", ...), -2.9),
+#  (("P005.pdf", ...), -10.9),
+#  (("P003.pdf", ...), -5.1)]
+# each pair = (candidate, score)
+
+    pairs = sorted(pairs, key=lambda pair: pair[1], reverse=True)
+    # lambda pair: pair[1]  =  "sort each pair by its 2nd item, the score"
+    top = [pair[0] for pair in pairs[:k]]
+    # pair[0] = the candidate, so the scores get dropped
+    return top
+
 def embed(text):
     r = requests.post(f"{OLLAMA}/api/embeddings",
                       json={"model": EMBED_MODEL, "prompt": text})
@@ -34,6 +64,36 @@ def filter_properties(beds=None, max_price=None, min_price=None, postcode=None):
     cur.close(); conn.close()
     return rows
 
+def keyword_search(question, k=5):
+    conn = get_connection(); cur = conn.cursor()
+    cur.execute("""
+        SELECT source, content
+        FROM property_chunks,
+             to_tsquery('english',
+                 replace(plainto_tsquery('english', %s)::text, '&', '|')) AS q
+        WHERE tsv @@ q
+        ORDER BY ts_rank_cd(tsv, q) DESC
+        LIMIT %s
+    """, (question, k))
+    rows = cur.fetchall()
+    cur.close(); conn.close()
+    return rows
+
+def rrf(result_lists, k=60):
+    """Merge several ranked lists of (source, content) into one, by RRF score."""
+    scores = {}
+    for results in result_lists:
+        for rank, item in enumerate(results, start=1):
+            # TODO (1 line): add 1/(k + rank) to scores[item], starting from 0 if item is new
+            scores[item] = scores.get(item, 0) + 1 / (k + rank)
+            pass
+    # TODO (1 line): return the items sorted by score, highest first
+    return sorted(scores, key=scores.get, reverse=True)
+
+
+def hybrid_search(question, k=5):
+    return rrf([search_documents(question, k=20),
+                keyword_search(question, k=20)])[:k]
 
 def search_documents(question, k=5):
     conn = get_connection(); cur = conn.cursor()

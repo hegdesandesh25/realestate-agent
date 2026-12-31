@@ -68,7 +68,7 @@ def ingest_corpus():
     cur = conn.cursor()
     print("setting tables...")
     setup_tables(cur)
-    for path in glob.glob(f"/home/ankisan/aiml/realestate-agent/corpus/*.pdf"):
+    for path in glob.glob(f"/home/ankisand/aiml/realestate-agent/corpus/*.pdf"):
         text = read_pdf_text(path)
         rec = extract_property(text, os.path.basename(path))
         store_property(cur, rec)

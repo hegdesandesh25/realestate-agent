@@ -1,0 +1,28 @@
+[
+  {"tag": "semantic", "q": "Which house has an extra-wide garage and could be made bigger, subject to planning?", "expect": "P001"},
+  {"tag": "semantic", "q": "Which family home near a private school has a kitchen extension facing the sun and parking for three vehicles?", "expect": "P002"},
+  {"tag": "semantic", "q": "Which apartment has a lease of almost a thousand years and suits someone commuting by train?", "expect": "P003"},
+  {"tag": "semantic", "q": "Which large house sits on about half an acre and has a dedicated room for working from home?", "expect": "P004"},
+  {"tag": "semantic", "q": "Which small flat can be bought without waiting on the seller to find their next home?", "expect": "P005"},
+  {"tag": "semantic", "q": "Which Victorian terrace has kept its period charm after a careful renovation?", "expect": "P006"},
+  {"tag": "semantic", "q": "Which home would have the lowest energy bills and lets me charge an electric car?", "expect": "P007"},
+  {"tag": "semantic", "q": "Which flat looks out over the water and comes with a doorman and fitness facilities?", "expect": "P008"},
+  {"tag": "semantic", "q": "Which affordable house would make a good starter home for someone buying their first place?", "expect": "P009"},
+  {"tag": "semantic", "q": "Which property has a pool and separate living quarters for visiting family or live-in staff?", "expect": "P010"},
+  {"tag": "semantic", "q": "Which flat already has someone renting it, so I would earn income from day one?", "expect": "P011"},
+  {"tag": "semantic", "q": "Which older detached home has a rustic country-style kitchen and a big established garden?", "expect": "P012"},
+
+  {"tag": "exact", "q": "Which property is in KT12 3QP?", "expect": "P001"},
+  {"tag": "exact", "q": "Which listing is let on an AST?", "expect": "P011"},
+  {"tag": "exact", "q": "Which house is on the Fairmile?", "expect": "P010"},
+  {"tag": "exact", "q": "Which home is close to St George's College?", "expect": "P002"},
+  {"tag": "exact", "q": "Which flat has a 999-year lease?", "expect": "P003"},
+  {"tag": "exact", "q": "Which property is guided at 210,000?", "expect": "P011"},
+
+  {"tag": "lookalike", "q": "Which period house is a terrace rather than detached?", "expect": "P006"},
+  {"tag": "lookalike", "q": "Which buy-to-let flat would come empty, with no tenant already living there?", "expect": "P003"},
+  {"tag": "lookalike", "q": "Which apartment has its own private outdoor balcony?", "expect": "P008"},
+  {"tag": "lookalike", "q": "Which house has a separate snug as well as an open-plan living space?", "expect": "P007"},
+  {"tag": "lookalike", "q": "Of the big houses with a dressing room off the main bedroom, which has the largest grounds?", "expect": "P010"},
+  {"tag": "lookalike", "q": "Which one-bedroom flat is on the ground floor?", "expect": "P011"}
+]

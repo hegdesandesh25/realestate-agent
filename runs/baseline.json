@@ -1,0 +1,187 @@
+{
+  "name": "baseline",
+  "k": 5,
+  "n": 12,
+  "config": {
+    "embed_model": "nomic-embed-text",
+    "chunk_size": 500,
+    "chunk_overlap": 100,
+    "retriever": "search_documents"
+  },
+  "summary": {
+    "recall@5_chunk": 0.9166666666666666,
+    "recall@5_property": 0.9166666666666666,
+    "mrr_chunk": 0.875,
+    "p50_latency_ms": 71.8
+  },
+  "cases": [
+    {
+      "q": "Which house has an extra-wide garage and could be made bigger, subject to planning?",
+      "expect": "P001",
+      "rank_chunk": 1,
+      "rank_prop": 1,
+      "top_chunks": [
+        "P001_1_Hurtwood_Road.pdf",
+        "P001_1_Hurtwood_Road.pdf",
+        "P012_44_Queens_Road.pdf",
+        "P004_22_The_Ridgeway.pdf",
+        "P009_19_Hersham_Road.pdf"
+      ],
+      "latency_ms": 109.5
+    },
+    {
+      "q": "Which family home near a private school has a kitchen extension facing the sun and parking for three vehicles?",
+      "expect": "P002",
+      "rank_chunk": null,
+      "rank_prop": null,
+      "top_chunks": [
+        "P004_22_The_Ridgeway.pdf",
+        "P012_44_Queens_Road.pdf",
+        "P006_35_Brooklands_Road.pdf",
+        "P001_1_Hurtwood_Road.pdf",
+        "P008_Flat_12.pdf"
+      ],
+      "latency_ms": 65.6
+    },
+    {
+      "q": "Which apartment has a lease of almost a thousand years and suits someone commuting by train?",
+      "expect": "P003",
+      "rank_chunk": 1,
+      "rank_prop": 1,
+      "top_chunks": [
+        "P003_Flat_6.pdf",
+        "P008_Flat_12.pdf",
+        "P011_Flat_3.pdf",
+        "P003_Flat_6.pdf",
+        "P004_22_The_Ridgeway.pdf"
+      ],
+      "latency_ms": 86.1
+    },
+    {
+      "q": "Which large house sits on about half an acre and has a dedicated room for working from home?",
+      "expect": "P004",
+      "rank_chunk": 1,
+      "rank_prop": 1,
+      "top_chunks": [
+        "P004_22_The_Ridgeway.pdf",
+        "P012_44_Queens_Road.pdf",
+        "P009_19_Hersham_Road.pdf",
+        "P011_Flat_3.pdf",
+        "P005_8_Station_Road.pdf"
+      ],
+      "latency_ms": 68.7
+    },
+    {
+      "q": "Which small flat can be bought without waiting on the seller to find their next home?",
+      "expect": "P005",
+      "rank_chunk": 2,
+      "rank_prop": 2,
+      "top_chunks": [
+        "P011_Flat_3.pdf",
+        "P005_8_Station_Road.pdf",
+        "P011_Flat_3.pdf",
+        "P009_19_Hersham_Road.pdf",
+        "P003_Flat_6.pdf"
+      ],
+      "latency_ms": 74.2
+    },
+    {
+      "q": "Which Victorian terrace has kept its period charm after a careful renovation?",
+      "expect": "P006",
+      "rank_chunk": 1,
+      "rank_prop": 1,
+      "top_chunks": [
+        "P006_35_Brooklands_Road.pdf",
+        "P006_35_Brooklands_Road.pdf",
+        "P012_44_Queens_Road.pdf",
+        "P004_22_The_Ridgeway.pdf",
+        "P010_Oak_Lodge.pdf"
+      ],
+      "latency_ms": 58.4
+    },
+    {
+      "q": "Which home would have the lowest energy bills and lets me charge an electric car?",
+      "expect": "P007",
+      "rank_chunk": 1,
+      "rank_prop": 1,
+      "top_chunks": [
+        "P007_2_Meadow_Close.pdf",
+        "P007_2_Meadow_Close.pdf",
+        "P012_44_Queens_Road.pdf",
+        "P003_Flat_6.pdf",
+        "P001_1_Hurtwood_Road.pdf"
+      ],
+      "latency_ms": 59.8
+    },
+    {
+      "q": "Which flat looks out over the water and comes with a doorman and fitness facilities?",
+      "expect": "P008",
+      "rank_chunk": 1,
+      "rank_prop": 1,
+      "top_chunks": [
+        "P008_Flat_12.pdf",
+        "P010_Oak_Lodge.pdf",
+        "P004_22_The_Ridgeway.pdf",
+        "P005_8_Station_Road.pdf",
+        "P008_Flat_12.pdf"
+      ],
+      "latency_ms": 61.3
+    },
+    {
+      "q": "Which affordable house would make a good starter home for someone buying their first place?",
+      "expect": "P009",
+      "rank_chunk": 1,
+      "rank_prop": 1,
+      "top_chunks": [
+        "P009_19_Hersham_Road.pdf",
+        "P003_Flat_6.pdf",
+        "P004_22_The_Ridgeway.pdf",
+        "P007_2_Meadow_Close.pdf",
+        "P012_44_Queens_Road.pdf"
+      ],
+      "latency_ms": 67.2
+    },
+    {
+      "q": "Which property has a pool and separate living quarters for visiting family or live-in staff?",
+      "expect": "P010",
+      "rank_chunk": 1,
+      "rank_prop": 1,
+      "top_chunks": [
+        "P010_Oak_Lodge.pdf",
+        "P004_22_The_Ridgeway.pdf",
+        "P011_Flat_3.pdf",
+        "P008_Flat_12.pdf",
+        "P005_8_Station_Road.pdf"
+      ],
+      "latency_ms": 73.5
+    },
+    {
+      "q": "Which flat already has someone renting it, so I would earn income from day one?",
+      "expect": "P011",
+      "rank_chunk": 1,
+      "rank_prop": 1,
+      "top_chunks": [
+        "P011_Flat_3.pdf",
+        "P003_Flat_6.pdf",
+        "P008_Flat_12.pdf",
+        "P011_Flat_3.pdf",
+        "P003_Flat_6.pdf"
+      ],
+      "latency_ms": 71.8
+    },
+    {
+      "q": "Which older detached home has a rustic country-style kitchen and a big established garden?",
+      "expect": "P012",
+      "rank_chunk": 1,
+      "rank_prop": 1,
+      "top_chunks": [
+        "P012_44_Queens_Road.pdf",
+        "P001_1_Hurtwood_Road.pdf",
+        "P001_1_Hurtwood_Road.pdf",
+        "P004_22_The_Ridgeway.pdf",
+        "P005_8_Station_Road.pdf"
+      ],
+      "latency_ms": 74.2
+    }
+  ]
+}
